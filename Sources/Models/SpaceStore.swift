@@ -13,7 +13,7 @@ struct RepoPackage: Identifiable, Codable, Hashable {
 
 struct RepoSource: Identifiable, Codable, Hashable {
     let id: UUID
-    let title: String
+    var title: String
     let urlString: String
     var packages: [RepoPackage]
     var lastError: String?
@@ -46,6 +46,11 @@ struct TweakSettings: Codable {
     var flatClassicMode: Bool = true
     var clockFontStyle: String = "Classic"
     var accentHex: String = "#0A84FF"
+}
+
+private struct RemoteRepoPayload: Decodable {
+    let name: String?
+    let packages: [RepoPackage]
 }
 
 @MainActor
@@ -136,11 +141,7 @@ final class SpaceStore: ObservableObject {
         var repo = RepoSource(title: url.host ?? "Custom Repo", urlString: trimmed)
         do {
             let (data, _) = try await URLSession.shared.data(from: url)
-            struct RemotePayload: Decodable {
-                let name: String?
-                let packages: [RepoPackage]
-            }
-            let decoded = try JSONDecoder().decode(RemotePayload.self, from: data)
+            let decoded = try JSONDecoder().decode(RemoteRepoPayload.self, from: data)
             repo.title = decoded.name ?? repo.title
             repo.packages = decoded.packages
             repos.append(repo)
@@ -158,11 +159,7 @@ final class SpaceStore: ObservableObject {
             guard let url = URL(string: raw), ["http", "https"].contains(url.scheme?.lowercased() ?? "") else { continue }
             do {
                 let (data, _) = try await URLSession.shared.data(from: url)
-                struct RemotePayload: Decodable {
-                    let name: String?
-                    let packages: [RepoPackage]
-                }
-                let decoded = try JSONDecoder().decode(RemotePayload.self, from: data)
+                let decoded = try JSONDecoder().decode(RemoteRepoPayload.self, from: data)
                 repos[index].title = decoded.name ?? repos[index].title
                 repos[index].packages = decoded.packages
                 repos[index].lastError = nil

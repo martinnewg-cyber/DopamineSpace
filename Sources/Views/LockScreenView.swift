@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct LockScreenView: View {
     @EnvironmentObject private var store: SpaceStore

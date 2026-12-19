@@ -1,0 +1,20 @@
+name: DopamineSpace
+options:
+  bundleIdPrefix: com.local.dopaminespace
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  DopamineSpace:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.dopaminespace
+        INFOPLIST_KEY_CFBundleDisplayName: DopamineSpace
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO

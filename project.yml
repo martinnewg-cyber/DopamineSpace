@@ -15,6 +15,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: DopamineSpace
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         SWIFT_VERSION: "5.9"
+        SWIFT_STRICT_CONCURRENCY: minimal
         CODE_SIGN_IDENTITY: ""
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGNING_ALLOWED: NO
